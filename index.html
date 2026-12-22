@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#811A23">
+  <meta name="description" content="Collect Toti’s words, solve the weekly puzzle, and unlock Gutty rewards in this demo.">
+  <title>Toti’s Puzzle | Gutty</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="game.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="design-settings.js"></script>
+  <script defer src="design-editor.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#home" aria-label="Gutty"><span class="wordmark" aria-hidden="true"></span></a>
+      <nav aria-label="Game sections"><a href="#puzzle" data-copy="navPuzzle">Weekly Puzzle</a><a href="#rewards" data-copy="navRewards">Rewards</a></nav>
+      <span class="demo-badge" data-copy="edition">Demo</span>
+      <button class="edit-design" id="edit-design" type="button" aria-controls="design-editor" aria-expanded="false" hidden>Edit Design</button>
+      <button class="edit-design" id="edit-images" type="button" aria-controls="design-editor" aria-expanded="false" hidden>Edit Images</button>
+    </div>
+  </header>
+  <main class="shell" id="home">
+    <section class="hero" aria-labelledby="main-title">
+      <h1 class="visually-hidden" id="main-title" data-copy="title">Toti’s Puzzle</h1>
+      <p class="visually-hidden" id="banner-description" data-copy="description">Unlock one piece every 24 hours with an eligible order. Put Toti’s words together to get 10% off your next order.</p>
+      <a class="hero-link" href="#puzzle" aria-describedby="banner-description">
+        <img id="main-banner" src="assets/toti-puzzle-banner.jpg" width="2048" height="601" alt="" fetchpriority="high">
+        <span class="visually-hidden" data-copy="play">Play the Weekly Puzzle</span>
+      </a>
+    </section>
+    <div class="game-layout">
+      <section id="puzzle" class="card puzzle">
+        <div class="card-top">
+          <div><span id="week-tag" class="kicker"></span><h2 data-copy="puzzleTitle">What Did Toti Say?</h2></div>
+          <img class="avatar" src="assets/toti-small.png" width="248" height="248" alt="">
+        </div>
+        <p class="hint" id="hint"></p>
+        <p class="weekly-rule" data-copy="weeklyRule">Solve this week’s puzzle to get 10% off your next order.</p>
+        <div class="progress-info"><span data-copy="piecesLabel">Pieces Collected</span><strong id="piece-count"></strong></div>
+        <div class="pieces" id="pieces" role="list" aria-label="Puzzle pieces"></div>
+        <p class="answer-preview" id="answer-preview" hidden></p>
+        <button id="check-answer" class="primary" type="button" hidden data-copy="check">Check Answer</button>
+        <div class="coupon" id="coupon" hidden>
+          <strong data-copy="couponLabel">You earned 10% off your next order!</strong>
+          <div><code id="coupon-code"></code><button id="copy" type="button">Copy</button></div>
+        </div>
+        <p id="puzzle-schedule" class="feedback" role="status"></p>
+        <div id="demo-login">
+          <div class="claim-info"><strong data-copy="verifyLabel">Verify the Demo Phone Number</strong><span>010 •••• 0000</span></div>
+          <button class="primary" id="send-pin" type="button" data-copy="requestCode">Get Demo Code</button>
+          <form id="verify-pin" hidden>
+            <div class="claim-info"><label for="pin" data-copy="pinLabel">Verification Code</label><span>Demo code is 4321</span></div>
+            <div class="input-row">
+              <input id="pin" inputmode="numeric" maxlength="4" autocomplete="off" required>
+              <button class="primary" type="submit" data-copy="verify">Verify Number</button>
+            </div>
+          </form>
+        </div>
+        <form id="claim" hidden>
+          <div class="claim-info">
+            <label for="order" data-copy="orderLabel">Enter a Demo Order Code</label>
+            <span id="order-info"></span>
+          </div>
+          <div class="input-row">
+            <input id="order" placeholder="GT-1001" maxlength="20" autocomplete="off" aria-describedby="order-info" required>
+            <button class="primary" type="submit" data-copy="unlock">Unlock a Piece</button>
+          </div>
+        </form>
+        <p id="feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+      </section>
+      <section id="rewards" class="card rewards">
+        <div class="card-top">
+          <div><span class="kicker" data-copy="rewardsKicker">Weekly &amp; Monthly</span><h2 data-copy="rewardsTitle">Toti’s Rewards</h2></div>
+        </div>
+        <div class="prize-art has-design-image">
+          <img id="prize-image" src="assets/weekly-reward.jpg" width="852" height="302" alt="Weekly reward: 10% off your next order">
+          <div class="weekly-offer">
+            <div>
+              <span data-copy="weeklyLabel">Weekly reward</span>
+              <strong data-copy="weeklyDiscount">10% off</strong>
+              <span data-copy="weeklyOrder">your next order</span>
+            </div>
+            <img src="assets/toti-face.webp" alt="">
+          </div>
+        </div>
+        <div class="milestone">
+          <div class="milestone-title"><span data-copy="mealTitle">A full day of free meals</span><strong id="month-progress"></strong></div>
+          <p data-copy="mealDescription">The first 25 players to solve all four weekly puzzles in their monthly challenge win a day of meals from Gutty. You can claim this reward once per month.</p>
+          <p id="month-schedule"></p>
+          <div id="month-track" class="track" aria-hidden="true"></div>
+          <p class="earned" id="month-earned" hidden></p>
+          <button class="small-action" id="claim-meals" type="button" hidden data-copy="mealButton">Claim Free Meals (Demo)</button>
+        </div>
+        <div class="milestone">
+          <div class="milestone-title"><span data-copy="weekPrize">A week of free meals</span><strong id="win-count"></strong></div>
+          <p data-copy="weekPrizeDescription">Win the monthly prize three times to get seven days of free meals from Gutty.</p>
+          <p class="earned" id="bonus-earned" hidden role="status"><span data-copy="weekPrizeEarned">You unlocked a full week of free meals!</span> <span>Demo code: <code>TOTI7DAYS</code></span></p>
+        </div>
+      </section>
+    </div>
+    <details class="demo-tools">
+      <summary>Demo Tools</summary>
+      <p>Add a simulated order to try the puzzle. The demo doesn’t rank players or issue actual rewards.</p>
+      <div class="demo-buttons">
+        <button type="button" id="add-order">Add an Order Today</button>
+        <div class="demo-buttons" id="demo-time-controls" hidden>
+          <button type="button" id="next-day">Simulate Next Day + Order</button>
+          <button type="button" id="next-week">Simulate Next Puzzle</button>
+          <button type="button" id="reset">Restart Demo</button>
+        </div>
+      </div>
+      <p id="clock" aria-live="polite"></p>
+      <div class="demo-qr">
+        <img src="assets/qr-demo.svg" width="94" height="94" alt="QR code for the Toti’s Puzzle demo">
+        <p><strong>Demo QR Code</strong><br>Scan to play on your phone.</p>
+      </div>
+    </details>
+  </main>
+  <footer class="shell footer"><span data-copy="footerBrand">GUTTY × TOTI</span><span data-copy="footerNote">All discounts and rewards are for demo purposes.</span></footer>
+  <dialog id="design-editor" aria-labelledby="design-title">
+    <form id="design-form">
+      <div class="editor-header">
+        <h2 id="design-title">Edit Design</h2>
+        <button type="button" id="close-design" class="editor-secondary" aria-label="Close design editor">Close</button>
+      </div>
+      <div class="editor-fields" id="design-fields"></div>
+      <div class="editor-footer">
+        <p role="status" id="design-status" aria-live="polite"></p>
+        <div class="editor-actions">
+          <button type="submit" id="save-design" class="editor-primary">Save Changes</button>
+          <button type="button" id="reset-design" class="editor-secondary">Reset to Default</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
